@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRESSCRAFT CO. — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFE9DD;
+    --paper-dark: #E4DCC9;
+    --ink: #1C1A17;
+    --cyan: #00A8E1;
+    --magenta: #E6007E;
+    --yellow: #FFD100;
+    --line: #B9AF98;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(var(--line) 0.6px, transparent 0.6px);
+    background-size: 14px 14px;
+    background-position: -6px -6px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 40px 20px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* crop marks, page corners */
+  .crop{
+    position:fixed;
+    width:26px; height:26px;
+    pointer-events:none;
+    z-index:5;
+  }
+  .crop::before, .crop::after{
+    content:'';
+    position:absolute;
+    background:var(--ink);
+    opacity:0.55;
+  }
+  .crop::before{ width:100%; height:1px; top:50%; left:0; }
+  .crop::after{ width:1px; height:100%; left:50%; top:0; }
+  .crop.tl{ top:18px; left:18px; }
+  .crop.tr{ top:18px; right:18px; }
+  .crop.bl{ bottom:18px; left:18px; }
+  .crop.br{ bottom:18px; right:18px; }
+
+  .eyebrow{
+    position:fixed;
+    top:26px; left:56px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    opacity:0.6;
+    z-index:5;
+  }
+  .eyebrow-r{
+    position:fixed;
+    top:26px; right:56px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    opacity:0.6;
+    text-align:right;
+    z-index:5;
+  }
+
+  main{
+    width:100%;
+    max-width:760px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:44px;
+  }
+
+  /* the "printed sheet" hero card */
+  .sheet{
+    background:var(--paper-dark);
+    border:1px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(28,26,23,0.12);
+    transform: rotate(-1.4deg);
+    padding: 56px 44px 44px;
+    width:100%;
+    text-align:center;
+    position:relative;
+  }
+
+  .sheet-label{
+    position:absolute;
+    top:14px; left:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    opacity:0.55;
+  }
+  .sheet-label-r{
+    position:absolute;
+    top:14px; right:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    opacity:0.55;
+  }
+
+  .headline-wrap{
+    position:relative;
+    display:inline-block;
+    margin-top: 18px;
+  }
+
+  .headline{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size: clamp(2.4rem, 8vw, 4.6rem);
+    line-height:1;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+    position:relative;
+  }
+
+  .headline .layer{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    opacity:0.75;
+    mix-blend-mode:multiply;
+    animation: converge 1.4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .headline .c{ color:var(--cyan); animation-delay:0s; }
+  .headline .m{ color:var(--magenta); animation-delay:0.05s; }
+  .headline .y{ color:var(--yellow); animation-delay:0.1s; }
+  .headline .k{ color:var(--ink); position:relative; }
+
+  .headline:hover .layer{
+    animation: jitter 0.6s ease-in-out;
+  }
+
+  @keyframes converge{
+    0%{ transform: translate(var(--sx), var(--sy)); opacity:0.85; }
+    100%{ transform: translate(0,0); opacity:0.75; }
+  }
+  .headline .c{ --sx:-10px; --sy:-6px; }
+  .headline .m{ --sx:9px; --sy:5px; }
+  .headline .y{ --sx:-5px; --sy:8px; }
+
+  @keyframes jitter{
+    0%{ transform:translate(0,0); }
+    30%{ transform:translate(var(--sx), var(--sy)); }
+    100%{ transform:translate(0,0); }
+  }
+
+  .tagline{
+    font-family:'Inter', sans-serif;
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 22px auto 0;
+    opacity:0.85;
+    line-height:1.5;
+  }
+
+  .colorbar{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:26px;
+  }
+  .chip{
+    width:20px; height:20px;
+    border:1px solid var(--ink);
+  }
+  .chip.c{ background:var(--cyan); }
+  .chip.m{ background:var(--magenta); }
+  .chip.y{ background:var(--yellow); }
+  .chip.k{ background:var(--ink); }
+
+  /* ticket-style signup */
+  .ticket{
+    position:relative;
+    background:var(--paper);
+    border:1px dashed var(--ink);
+    padding: 30px 32px;
+    width:100%;
+    max-width:460px;
+    transform: rotate(0.8deg);
+    text-align:center;
+  }
+  .ticket::before, .ticket::after{
+    content:'';
+    position:absolute;
+    width:20px; height:20px;
+    background:var(--paper);
+    border:1px dashed var(--ink);
+    border-radius:50%;
+    top:50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before{ left:-11px; }
+  .ticket::after{ right:-11px; }
+
+  .ticket-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    opacity:0.6;
+    margin-bottom:14px;
+  }
+
+  .ticket h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem;
+    margin-bottom:18px;
+  }
+
+  form{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  input[type="email"]{
+    flex:1 1 220px;
+    padding:12px 14px;
+    border:1px solid var(--ink);
+    background:var(--paper-dark);
+    font-family:'Inter', sans-serif;
+    font-size:0.95rem;
+    color:var(--ink);
+  }
+  input[type="email"]:focus{
+    outline:2px solid var(--magenta);
+    outline-offset:2px;
+  }
+  button{
+    padding:12px 20px;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition: background 0.2s ease;
+  }
+  button:hover{ background:var(--magenta); }
+  button:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+
+  .note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    opacity:0.55;
+    margin-top:14px;
+  }
+
+  .confirm{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    margin-top:14px;
+    display:none;
+  }
+
+  footer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    opacity:0.5;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .headline .layer{ animation:none !important; transform:none !important; opacity:0.9; }
+  }
+
+  @media (max-width: 480px){
+    .eyebrow, .eyebrow-r{ display:none; }
+    .sheet{ padding:44px 24px 34px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="crop tl"></div>
+  <div class="crop tr"></div>
+  <div class="crop bl"></div>
+  <div class="crop br"></div>
+  <div class="eyebrow">PROOF NO. 001</div>
+  <div class="eyebrow-r">UNCOATED STOCK<br>4/4 · CMYK</div>
+
+  <main>
+    <section class="sheet">
+      <div class="sheet-label">EST. 2026</div>
+      <div class="sheet-label-r">RUN SIZE: ∞</div>
+
+      <div class="headline-wrap">
+        <h1 class="headline">
+          <span class="layer c" aria-hidden="true">PRESSCRAFT</span>
+          <span class="layer m" aria-hidden="true">PRESSCRAFT</span>
+          <span class="layer y" aria-hidden="true">PRESSCRAFT</span>
+          <span class="k">PRESSCRAFT</span>
+        </h1>
+      </div>
+
+      <p class="tagline">
+        Custom prints, packaging, and handmade craft goods — made to order, made to last.
+        We're setting up the press. Site's coming off the line soon.
+      </p>
+
+      <div class="colorbar">
+        <div class="chip c"></div>
+        <div class="chip m"></div>
+        <div class="chip y"></div>
+        <div class="chip k"></div>
+      </div>
+    </section>
+
+    <div class="ticket">
+      <div class="ticket-eyebrow">— TEAR ALONG LINE —</div>
+      <h3>Get notified when we launch</h3>
+      <form id="notifyForm">
+        <input type="email" id="emailInput" placeholder="you@email.com" required aria-label="Email address">
+        <button type="submit">Reserve my spot</button>
+      </form>
+      <p class="confirm" id="confirmMsg">✓ You're on the list. See you at launch.</p>
+      <p class="note">No spam — just one email when we go live.</p>
+    </div>
+
+    <footer>
+      PRESSCRAFT CO. — PRINTING &amp; MANUFACTURING · MADE ON DEMAND
+    </footer>
+  </main>
+
+<script>
+  const form = document.getElementById('notifyForm');
+  const confirmMsg = document.getElementById('confirmMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Placeholder: wire this up to Formspree, Supabase, or your own backend
+    // to actually collect emails. See the note below the form.
+    form.style.display = 'none';
+    confirmMsg.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
